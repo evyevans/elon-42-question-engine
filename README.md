@@ -1,106 +1,113 @@
 # Elon 42 Question Engine
 
-<img width="1376" height="768" alt="Elon Frame banner: a glowing network forms a question mark above a thinking figure, beneath the words The right question comes first. Question first. Build second." src="https://github.com/user-attachments/assets/10b993c1-7520-47d8-af5a-57701200ef5f" />
+<img width="1376" height="768" alt="A glowing network forms a question mark above a thinking figure, with the words: The right question comes first. Question first. Build second." src="https://github.com/user-attachments/assets/10b993c1-7520-47d8-af5a-57701200ef5f" />
 
-## Discover the question worth answering.
+**Discover the question worth answering. Choose an approach. Check the result.**
 
-A free, general-purpose AI skill for finding the question worth answering, choosing a suitable approach, and checking the result.
+A free, open-source AI skill that helps assistants examine uncertain problems, distinguish evidence from assumptions, and carry useful work forward. It is designed for everyday decisions, research, business, product discovery, operations, and technical work.
 
-Your first request might name the right task. It might also name a symptom, an assumed cause, or a solution chosen too early. Elon Frame helps you test that framing, find the question that matters, and move toward a useful answer or next step.
+[Get started](#get-started) · [See it in action](#see-it-in-action) · [How it works](#how-it-works) · [For builders and agents](#for-builders-and-agents) · [Contribute](#contribute)
 
-It works with personal decisions, business strategy, research, education, communication, product discovery, operations, and technical work. An agent or automation is one possible outcome. Sometimes a conversation, an experiment, or no new system is more useful.
+## Why use it?
 
-**Clear request? Get a direct answer. Uncertain problem? Investigate what could change the next step, then do the supported work.**
+A request can describe the right task—or a symptom, an untested assumption, or a solution chosen too early. The skill helps an assistant identify what matters before deciding how to proceed. When the request is clear, it should answer directly.
 
-## See the difference
+- **Find the consequential question.** Examine the objective, assumptions, constraints, and uncertainty that could change the next step.
+- **Choose an appropriate approach.** Answer, investigate, compare options, run an experiment, or carry out authorized work as the situation warrants.
+- **Keep evidence visible.** Separate observations from hypotheses and identify what could change a conclusion.
+- **Respect the user's direction.** Treat reframes as proposals, accept corrections, and preserve the original question when it holds up.
+- **Check the result.** Compare the work with the request and correct material defects before delivery.
 
-**Request:** “Add an AI chatbot so users come back more often.”
+## See it in action
 
-**Useful question:** “What evidence points to unanswered questions as the reason people leave?”
+> **Request:** “Add an AI chatbot so users come back more often.”
+>
+> **Question worth checking:** “What evidence points to unanswered questions as the reason people leave?”
+>
+> **Possible next step:** Examine where users leave and test the strongest explanation before choosing an intervention.
 
-If users are stuck during setup, fixing that step might help. If they finish setup and still leave, the problem may be elsewhere. A chatbot remains an option; it is a proposed solution to test.
+A chatbot may still be useful; the example shows how evidence can inform that choice. It is illustrative, not a measured customer outcome.
 
-The value is the decision difference, not a clever rewording. Keeping a well-supported original question is also a successful result. These are illustrative examples, not measured customer outcomes.
+## Get started
 
-## Try it
+### Install as an agent skill
 
-1. Use **Code → Download ZIP** on this repository. A source ZIP and a separately published release are different things; use a release asset only if one exists.
-2. Extract it and rename the outer folder to `elon-frame` if needed, keeping `SKILL.md` directly inside.
-3. Install it using your client's skill instructions, or use the manual method below.
-4. Try: **“Apply Elon Frame to this problem: [your situation].”**
+1. Download this repository using **Code → Download ZIP**, or clone it:
 
-### Native skill clients
+   ```bash
+   git clone https://github.com/evyevans/elon-42-question-engine.git
+   ```
 
-For Claude Code, a conventional personal location is `~/.claude/skills/elon-frame/` and a project location is `.claude/skills/elon-frame/`. Follow your client's current discovery instructions. Other Agent Skills clients may use different locations and invocation syntax. The package follows the [Agent Skills format](https://agentskills.io/specification); that does not certify that every client has been tested.
+2. Place the package in your client's skills directory, keeping `SKILL.md` directly inside the skill folder. The native skill identifier is `elon-frame`; for Claude Code, conventional locations include `~/.claude/skills/elon-frame/` and `.claude/skills/elon-frame/`.
+3. Follow your client's current instructions for discovering skills, start a fresh session, and try:
 
-For a client with custom-skill ZIP upload, follow its current upload requirements. If repackaging, include one top-level `elon-frame/` folder with `SKILL.md` and its resources. Installing a file does not establish that the skill activated; test it in a fresh session.
+   ```text
+   Apply Elon Frame to this problem: [describe your situation].
+   ```
 
-### Manual use in a chat
+The package follows the [Agent Skills format](https://agentskills.io/specification). Client discovery and invocation differ; installation alone does not establish that the skill activated. Use a release asset only if one has been published.
 
-Attach `SKILL.md` and only the references needed for your task. If the assistant cannot read attachments, paste their content. This is manual instruction use, not native installation or automatic access to every repository file.
+### Use manually in a chat
+
+Attach `SKILL.md` and the relevant files from `references/`, or paste their contents if attachments are unavailable. Then use:
 
 ```text
 Apply Elon Frame using the supplied SKILL.md. Answer clear requests directly. If the framing matters, identify the question worth resolving, distinguish evidence from assumptions, and investigate only what could change the next step. Propose rather than impose a reframe. Respect my corrections and scope. Do not invent context, evidence, benefits, or completed actions.
 ```
 
-## How it changes the assistant's work
+## How it works
 
-The skill uses first-principles inquiry: separate observations from assumptions, identify real constraints, compare plausible approaches, and test what could overturn the conclusion. It preserves your priorities and corrections. It does not presume that your original question is wrong.
+```mermaid
+flowchart LR
+    A[Understand the request] --> B{Does the framing matter?}
+    B -->|Clear request| C[Do the work]
+    B -->|Consequential uncertainty| D[Examine assumptions and evidence]
+    D --> E[Choose an approach]
+    E --> C
+    C --> F[Check and deliver]
+    F -->|Correction or new evidence| A
+```
 
-Seven elements guide that work together:
+The cycle adapts to the task: steps can be combined, skipped, or revisited. Seven operating elements guide the assistant's work: relevance, workflows, agents, tools, memory architecture, security and governance, and success criteria. They are instructions for behavior, not mandatory response headings or separate agents. See the [operating model](references/operating-model.md) and [behavioral specification](docs/behavioral-specification.md).
 
-| Element | Observable behavior |
-|---|---|
-| Relevance | Uses the information that matters to your current request |
-| Workflows | Chooses and adapts the method instead of following a fixed questionnaire |
-| Agents | Carries the task through; delegates only when useful and actually available |
-| Tools | Closes a specific evidence or action gap and checks the result |
-| Memory architecture | Carries corrections into dependent answers and artifacts |
-| Security, safety, and governance | Respects scope, privacy, permissions, and instruction boundaries throughout |
-| Success criteria and rubric | Checks the actual result against the latest request and repairs material defects |
+When useful, the result can include a short decision record: the working question, why it matters, evidence and gaps, a recommendation or next test, and what would change it. A simple request does not need a form.
 
-These are operating instructions, not seven required response headings. The host must provide any tools, separate agents, persistent memory, or enforced controls. See the [operating model](references/operating-model.md).
+## For builders and agents
 
-## What you get
-
-When useful, a short decision record: the working question, why it matters, evidence and gaps, a recommendation or next test, and what would change it. It is optional; a simple request should not receive a form.
-
-Examples illustrate transferable behavior; their industries do not define the scope. Start with an [everyday decision](examples/everyday-decision.md), [career choice](examples/career-decision.md), [research question](examples/research-framing.md), [product idea](examples/product-discovery.md), [business strategy](examples/business-strategy.md), [operational problem](examples/general-business-problem.md), or [real estate / RevOps problem](examples/real-estate-revops-example.md). Technical applications include [workflow automation](examples/workflow-automation.md) and [agent design](examples/ai-agent-design.md).
-
-## How it is organized
+Start with [SKILL.md](SKILL.md), the standalone core and entry point. Read supporting references selectively for the task; the host supplies actual tools, agents, storage, and enforceable controls.
 
 | Path | Purpose |
-|---|---|
-| [SKILL.md](SKILL.md) | Standalone core behavior and selective reference routing |
-| `references/` | Operating model, variable-to-action map, discovery patterns, evidence, safeguards and evaluation |
-| `examples/` | Worked conversations across technical and nontechnical domains |
-| `tests/` | Manual behavioral specifications and portable evaluation inputs |
-| `scripts/` | Dependency-free static checks and validator regression tests |
-| [Behavioral specification](docs/behavioral-specification.md) | Maintained behavioral contract |
-| [Enterprise integration](docs/enterprise-integration.md) | Deployment responsibilities and limits |
-| [Evaluation protocol](docs/evaluation-protocol.md) | How to test value, burden and failures |
-| [Source provenance](docs/source-provenance.md) | Inspiration, evidence and third-party content boundaries |
-| [Positioning and launch](docs/positioning-and-launch.md) | Product hypotheses and draft launch materials |
-| [VALIDATION.md](VALIDATION.md) | What has actually been checked |
+| --- | --- |
+| [references/](references/) | Operating guidance, discovery patterns, evidence, safeguards, and evaluation |
+| [examples/](examples/) | Worked applications across personal, business, research, and technical contexts |
+| [tests/](tests/) | Behavioral specifications and portable evaluation inputs |
+| [scripts/](scripts/) | Dependency-free static validation and validator regression tests |
+| [docs/](docs/) | Behavioral specification, evaluation, provenance, and enterprise integration |
+| [VALIDATION.md](VALIDATION.md) | Recorded checks and their limits |
 
-Variables describe the situation; operating rules turn them into decisions. Capabilities come from the host. Examples illustrate the rules, and tests examine whether they occur. None of those lists establishes effectiveness. The [evaluation protocol](docs/evaluation-protocol.md) and [recorded comparison](docs/evaluation-records.md) distinguish observed checks from untested expectations.
+Explore an [everyday decision](examples/everyday-decision.md), [product discovery](examples/product-discovery.md), [research framing](examples/research-framing.md), [workflow automation](examples/workflow-automation.md), or [agent design](examples/ai-agent-design.md). Examples illustrate the intended behavior; they do not establish measured effectiveness.
 
-## Teams and enterprises
+## Enterprise use and boundaries
 
-Use it inside approved tools to make assumptions, evidence gaps and decision ownership easier to review. The free core is complete. Potential paid services—facilitation, training, workflow adaptation and evaluation—would be separate offerings, not features shipped here.
+The skill is a versioned instruction package that can be used within an organization's approved AI environment. It does not provide a hosted platform or enforce controls. Authentication, access control, sensitive-data handling, audit logs, monitoring, retention, and approval enforcement remain the responsibility of the host and operating organization. Validate the model, domain, and integration before consequential use. See [enterprise integration](docs/enterprise-integration.md) and the [evaluation protocol](docs/evaluation-protocol.md).
 
-This is a versioned instruction package, not enterprise infrastructure. Authentication, access control, sensitive-data handling, durable audit logs, monitoring, retention and approval enforcement belong to the host system and operating organization. No compliance, reliability, productivity or ROI guarantee is made. Validate the actual model, domain and integration before consequential use.
+The package requires no accounts, API keys, telemetry, or external services. Optional research depends on the host's available tools and permissions. First-principles inquiry cannot replace reliable data or professional expertise, and no compliance, productivity, or ROI guarantee is made.
 
-## Limits and attribution
-
-Question-first is a heuristic. Better framing cannot repair false data, replace professional expertise or guarantee a better outcome. The project is independently authored and is not affiliated with or endorsed by Elon Musk, Anthropic, OpenAI or any model provider. It does not reproduce a public figure's cognitive method or proprietary system prompts. “Elon Q” is an invocation alias and naming candidate; the package and repository remain `elon-frame`.
-
-No accounts, API keys, telemetry or external services are required by this package. Optional research uses only the host's actual tools and permissions.
+This independently authored project is not affiliated with or endorsed by Elon Musk, Anthropic, OpenAI, or any model provider. It does not reproduce a public figure's cognitive method or proprietary system prompts.
 
 ## Contribute
 
-Run `python3 scripts/validate.py` and `python3 scripts/test_validate.py`. Propose a realistic failing case, the smallest relevant improvement and its evidence. Share consented, sanitized examples. Written scenarios are not passed model tests. See [CONTRIBUTING.md](CONTRIBUTING.md) and [CHANGELOG.md](CHANGELOG.md).
+Propose a realistic failing case, the smallest relevant improvement, and supporting evidence. Share only consented, sanitized examples. See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidance.
+
+Run the package's checks with Python 3:
+
+```bash
+python3 scripts/validate.py
+python3 scripts/test_validate.py
+```
+
+Static checks and written scenarios are distinct from model-behavior evaluations. See [VALIDATION.md](VALIDATION.md) and [evaluation records](docs/evaluation-records.md) for what has actually been checked.
 
 ## License
 
-MIT. See [LICENSE](LICENSE). Preserve existing notices when redistributing.
+[MIT](LICENSE). Preserve existing notices when redistributing.
