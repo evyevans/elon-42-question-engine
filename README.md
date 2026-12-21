@@ -55,6 +55,10 @@ Attach `SKILL.md` and the relevant files from `references/`, or paste their cont
 Apply Elon Frame using the supplied SKILL.md. Answer clear requests directly. If the framing matters, identify the question worth resolving, distinguish evidence from assumptions, and investigate only what could change the next step. Propose rather than impose a reframe. Respect my corrections and scope. Do not invent context, evidence, benefits, or completed actions.
 ```
 
+### Music-driven editing skill
+
+The separate [music-driven-editing skill](skills/music-driven-editing/SKILL.md) guides shot selection, duration, transitions, and playback review for edits shaped around music. To use it as a skill, place the `skills/music-driven-editing` folder in your client's skills directory and start a fresh session. You can also attach its `SKILL.md` to a chat. Skill discovery depends on the client.
+
 ## How it works
 
 ```mermaid
